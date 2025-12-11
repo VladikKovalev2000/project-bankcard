@@ -5,12 +5,9 @@ def get_mask_card_number(number_card: str) -> str:
 
     masced = number_card[0:4] + number_card[4:6] + "******" + number_card[12:16]
 
-    full_masced = " ".join(masced[i : i + 4] for i in range(0, len(number_card), 4))вы
+    full_masced = " ".join(masced[i : i + 4] for i in range(0, len(number_card), 4))
 
     return full_masced
-
-
-get_mask_card_number(number_card=input("Введите номер карты: "))
 
 
 def get_mask_account(account_number: str) -> str:
@@ -22,6 +19,3 @@ def get_mask_account(account_number: str) -> str:
     masced = "**" + account_number[16:20]
 
     return masced
-
-
-get_mask_account(account_number=input("Введите номер счёта: "))
