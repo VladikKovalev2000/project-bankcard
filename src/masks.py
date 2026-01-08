@@ -1,7 +1,7 @@
 def get_mask_card_number(number_card: str) -> str:
     """Принимает на вход номер карты и возвращает ее маску."""
-    while len(number_card) != 16 or not number_card.isdigit():
-        number_card = input("Номер карты должен состоять из 16 ЦИФР.\nПопробуйте снова, номер карты: ")
+    while len(number_card) != 16 or number_card.isdigit() == False:
+        number_card = input("Номер карты должен состоять из 16 ЦИФР.\nПопробуйте снова: ")
 
     masced = number_card[0:4] + number_card[4:6] + "******" + number_card[12:16]
 
@@ -12,9 +12,9 @@ def get_mask_card_number(number_card: str) -> str:
 
 def get_mask_account(account_number: str) -> str:
     """Принимает на вход номер счета и возвращает его маску"""
-    while len(account_number) != 20 or not account_number.isdigit():
+    while len(account_number) != 20 or account_number.isdigit() == False:
 
-        account_number = input("Номер счёта должен состоять из 20 ЦИФР.\nПопробуйте снова номер счёта: ")
+        account_number = input("Номер счёта должен состоять из 20 ЦИФР.\nПопробуйте снова: ")
 
     masced = "**" + account_number[16:20]
 
