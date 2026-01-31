@@ -15,7 +15,7 @@ def mask_account_card(name_num_card: str) -> str:
         return f"{card_split[0]} {get_mask_card_number(num_card)}"
 
 
-# print(mask_account_card("1234 "))
+# print(mask_account_card("Visa Platinum7000792289606361"))
 
 
 def get_date(date_str: str) -> str:
@@ -31,4 +31,4 @@ def get_date(date_str: str) -> str:
     return formatted_date
 
 
-#print(get_date("2025-04-22T13:37:29.123456"))
+# print(get_date("2025-04-22T13:37:29.123456"))
