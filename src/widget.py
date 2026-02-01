@@ -21,7 +21,7 @@ def mask_account_card(name_num_card: str) -> str:
 def get_date(date_str: str) -> str:
     """Функция, которая принимает дату и время"""
     if not date_str:
-        raise ValueError(f"Дата не может быть пустой.")
+        raise ValueError("Дата не может быть пустой.")
     pattern = r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d+$"
     if not re.match(pattern, date_str):
         raise ValueError("Неверный формат даты. Используйте формат YYYY-MM-DDTHH:MM:SS.SSSSSS")

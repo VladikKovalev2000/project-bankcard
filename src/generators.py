@@ -1,7 +1,7 @@
 from typing import Iterator
 
 
-def filter_by_currency(transaction_f: list[dict], currency: str = "USD") -> Iterator[dict]:
+def filter_by_currency(transaction_f: list[dict], currency: str = "USD") -> Iterator[list]:
     """
     Функция принимает на вход список словарей, представляющих транзакции.
     Возвращает итератор, где валюта операции соответствует заданной (например, USD).
@@ -15,7 +15,7 @@ def filter_by_currency(transaction_f: list[dict], currency: str = "USD") -> Iter
             yield item
 
 
-def transaction_descriptions(transaction_d: list[dict]) -> Iterator[list]:
+def transaction_descriptions(transaction_d: list[dict]) -> Iterator[str]:
     """
     Принимает список словарей с транзакциями и возвращает описание каждой операции по очереди.
     :param transaction_d: Список словарей.
@@ -33,8 +33,8 @@ def card_number_generator(start: int, stop: int) -> Iterator[list]:
     :param start: Начало отсчёта.
     :param stop: Конец отсчёта.
     """
-    if not stop or not start:
-        raise TypeError("Введите значения 'start' и 'stop'.")
+    if start and stop < 0:
+        raise TypeError("Введите корректные значения 'start' и 'stop'.")
     stop += 1
     for x in range(start, stop):
         num = 0
